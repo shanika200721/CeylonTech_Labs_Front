@@ -3,124 +3,35 @@
 
 ---
 
- 1. Frontend Repository `README.md`
+# CeylonTech Labs website
 
-```markdown
-🌐 CeylonTech Labs - Frontend Website
+The public website for **CeylonTech Labs**. It is a frontend-only React site: there is no backend, database or admin dashboard.
 
-The frontend web platform for **CeylonTech Labs**, built using modern web development standards.
+## Tech stack
 
-🛠️ Tech Stack
-* Framework: Next.js / React.js
-* Styling: Tailwind CSS
-* Hosting: Vercel
+- React 19 and React Router, built with Vite
+- Plain CSS (`src/styles/tokens.css` holds the brand colours and fonts)
+- Self-hosted fonts: Sofia Sans and Sofia Sans Extra Condensed
 
- 💻 Getting Started
-
- 1. Configure Environment Variables
-Create a `.env.local` file in the root directory:
-```env
-NEXT_PUBLIC_API_URL=http://localhost:5000/api/v1
-
-```
-
- 2. Install Dependencies
+## Getting started
 
 ```bash
 npm install
-
-```
-
- 3. Run Development Server
-
-```bash
 npm run dev
-
 ```
 
-Open [http://localhost:3000](https://www.google.com/search?q=http://localhost:3000) in your browser.
+`npm run build` creates the production build in `dist/`, `npm run preview` serves it, and `npm run lint` checks the code.
 
-🧪 Available Scripts
+## Editing content
 
-* 
-`npm run dev` - Starts the local development server.
+- **Portfolio projects:** `src/content/projects.js`. Each card links to the live site. Put a 1440 x 900 screenshot (WebP) in `public/projects/`
+- **Blog posts:** `src/content/posts.js`
+- **Email and WhatsApp number:** `src/content/site.js`
 
-* 
-`npm run build` - Builds the application for production.
+Each blog post is one object with a `slug`, `title`, `excerpt`, optional `cover_url` (put images in `public/`), `created_at` and Markdown `content`. The comment at the top of each file shows an example.
 
-* 
-`npm run start` - Runs the compiled production build locally.
-
-* 
-`npm run lint` - Checks code formatting and identifies errors.
+The quote form has no server. It writes the visitor's request into WhatsApp or their email app, and they press send there.
 
 ---
 
-📩 Contact: ceylontechlabs@gmail.com | Colombo, Sri Lanka 
-
-```
-
----
-
- 2. Backend Repository `README.md`
-
-```markdown
-⚙️ CeylonTech Labs - Backend API
-
-The core backend API engine servicing **CeylonTech Labs** contact forms and server integrations.
-
-🛠️ Tech Stack
-* Runtime: Node.js
-* Framework: Express.js
-* Mailing: Nodemailer (SMTP)
-
- 💻 Getting Started
-
- 1. Configure Environment Variables
-Create a `.env` file in the root directory:
-```env
-PORT=5000
-NODE_ENV=development
-FRONTEND_URL=http://localhost:3000
-
- Email Setup
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_USER=ceylontechlabs@gmail.com
-SMTP_PASS=your_secure_app_password
-
-```
-
- 2. Install Dependencies
-
-```bash
-npm install
-
-```
-
- 3. Start Server
-
-```bash
-npm run dev
-
-```
-
-The server will run on port `5000` (`http://localhost:5000`).
-
- 📁 Key Project Folders
-
-```text
-├── src/
-│   ├── controllers/     # Route logic handling
-│   ├── middleware/      # Security & validations
-│   ├── routes/          # API endpoints mapping
-│   └── app.js           # Express configuration
-└── server.js            # Entry point listener
-
-```
----
-
-📩 Contact: ceylontechlabs@gmail.com | Colombo, Sri Lanka 
-
-```
-```
+Contact: ceylontechlabs@gmail.com | Colombo, Sri Lanka

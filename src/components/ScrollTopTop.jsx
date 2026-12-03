@@ -1,15 +1,13 @@
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { jumpToTop } from "../hooks/smooth.js";
 
 export default function ScrollToTop() {
   const { pathname } = useLocation();
 
-  useEffect(() => {
-    // small timeout to wait for new layout render
-    const t = setTimeout(() => {
-      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
-    }, 0);
-    return () => clearTimeout(t);
+  // Instant, because the page wipe covers the jump.
+  useLayoutEffect(() => {
+    jumpToTop();
   }, [pathname]);
 
   return null;
